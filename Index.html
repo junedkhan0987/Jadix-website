@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadix Global Store</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f2f2f2;
+}
+
+header{
+background:black;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+nav{
+background:#333;
+display:flex;
+justify-content:center;
+}
+
+nav a{
+color:white;
+padding:14px 20px;
+text-decoration:none;
+}
+
+nav a:hover{
+background:#555;
+}
+
+.hero{
+background:#111;
+color:white;
+text-align:center;
+padding:60px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.product{
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.product img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+background:black;
+color:white;
+border:none;
+padding:10px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#444;
+}
+
+.cart{
+background:white;
+padding:20px;
+margin:20px;
+border-radius:10px;
+}
+
+.login{
+background:white;
+padding:20px;
+margin:20px;
+border-radius:10px;
+text-align:center;
+}
+
+input{
+padding:10px;
+margin:5px;
+width:80%;
+}
+
+footer{
+background:black;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Jadix Global Store</h1>
+<p>Indian Fashion & Handicrafts Worldwide</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#cart">Cart</a>
+<a href="#login">Login</a>
+</nav>
+
+<section class="hero">
+<h2>Welcome to Jadix</h2>
+<p>Buy Premium Indian Clothes & Handicrafts</p>
+</section>
+
+<section id="products" class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1583391733956-6c78276477e3">
+<h3>Saree</h3>
+<p>$40</p>
+<button onclick="addCart('Saree')">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1618354691551-44de113f0164">
+<h3>Kurta</h3>
+<p>$25</p>
+<button onclick="addCart('Kurta')">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1603570419884-6f18c77bfe0b">
+<h3>Marble Art</h3>
+<p>$60</p>
+<button onclick="addCart('Marble Art')">Add to Cart</button>
+</div>
+
+</section>
+
+<section id="cart" class="cart">
+<h2>Your Cart</h2>
+<ul id="cartItems"></ul>
+</section>
+
+<section id="login" class="login">
+
+<h2>Login / Signup</h2>
+
+<input type="text" placeholder="Username"><br>
+<input type="password" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+
+<p id="loginMsg"></p>
+
+</section>
+
+<section class="login">
+
+<h2>Contact Us</h2>
+
+<input type="text" placeholder="Your Name"><br>
+<input type="email" placeholder="Your Email"><br>
+<input type="text" placeholder="Message"><br>
+<button onclick="send()">Send</button>
+
+<p id="msg"></p>
+
+</section>
+
+<footer>
+<p>© 2026 Jadix Global Brand</p>
+</footer>
+
+<script>
+
+let cart=[]
+
+function addCart(product){
+
+cart.push(product)
+
+displayCart()
+
+}
+
+function displayCart(){
+
+let list=document.getElementById("cartItems")
+
+list.innerHTML=""
+
+cart.forEach(item=>{
+
+let li=document.createElement("li")
+
+li.innerText=item
+
+list.appendChild(li)
+
+})
+
+}
+
+function login(){
+
+document.getElementById("loginMsg").innerText="Login Successful (Demo)"
+
+}
+
+function send(){
+
+document.getElementById("msg").innerText="Message Sent"
+
+}
+
+</script>
+
+</body>
+</html>
